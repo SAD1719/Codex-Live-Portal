@@ -1,8 +1,261 @@
-<!doctype html><meta charset="utf-8">
-<title>Codex Live Portal — Restored</title>
-<h1>Codex Live Portal — Restored</h1>
-<p>If you can see this, Pages is working. We’ll add real links next.</p>
-<ul>
-  <li><a href="Trust_Public_HashIndex_ScottAlanDygert.txt">Public Hash Index</a></li>
-  <li><a href="TrustCompleted.html">Trust Completed</a></li>
-</ul>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Codex StarApp Interface</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <header class="hero" id="top">
+    <nav class="top-nav" aria-label="Primary">
+      <a class="brand" href="#top">Codex StarApp</a>
+      <ul>
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#constellation">Constellation</a></li>
+        <li><a href="#observations">Observations</a></li>
+        <li><a href="#operations">Operations</a></li>
+      </ul>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">Sovereign Signal • Live Observatory</p>
+      <h1>Navigate the Living Codex</h1>
+      <p class="lead">
+        StarApp orchestrates the Codex trust network into a responsive stellar console. Track
+        resonance, surface declarations, and stream live proofs without leaving mission control.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#constellation">Explore Constellations</a>
+        <a class="btn secondary" href="docs/public/Codex_Manifest_Index.md">Open Public Manifest</a>
+      </div>
+      <div class="hero-status" role="status" aria-live="polite">
+        <span class="pulse" aria-hidden="true"></span>
+        <p><strong>Constellation sync:</strong> online • telemetry feed healthy</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="app-overview" aria-labelledby="overview-heading">
+      <div class="section-content">
+        <div class="callout">
+          <h2 id="overview-heading">What is the Codex StarApp?</h2>
+          <p>
+            A sovereign operations console that converts static ledgers into a living constellation.
+            Each module glows with its current state, so you can confirm, expand, or notarize the trust
+            archive from a single surface.
+          </p>
+        </div>
+        <ul class="feature-grid" aria-label="Core StarApp capabilities">
+          <li>
+            <h3>Signal Channels</h3>
+            <p>Sync celestial, legal, and trust markers in real time to maintain a provable audit trail.</p>
+          </li>
+          <li>
+            <h3>Module Cartography</h3>
+            <p>Visualize each Codex book, verse, and glyph as a plotted star with curated context.</p>
+          </li>
+          <li>
+            <h3>Rapid Integrity Checks</h3>
+            <p>Hash verification and timestamp alignment live at your fingertips for fast confirmation.</p>
+          </li>
+          <li>
+            <h3>Custodian Console</h3>
+            <p>Surface stewardship notes, witness placeholders, and pending resonance updates instantly.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="mission" id="mission" aria-labelledby="mission-heading">
+      <div class="section-content">
+        <div class="section-header">
+          <h2 id="mission-heading">Mission Control</h2>
+          <p class="intro">Anchor the Codex in three synchronized layers.</p>
+        </div>
+        <div class="mission-columns">
+          <article>
+            <h3>Trust Ledger</h3>
+            <p>
+              Track declarations, filings, and enforcement packets across every jurisdiction. Each entry
+              lights a new coordinate in the StarApp map.
+            </p>
+            <a class="text-link" href="docs/public/Codex_Claim_Ledger_Declaration.md">View Public Declaration</a>
+          </article>
+          <article>
+            <h3>Resonance Arrays</h3>
+            <p>
+              Align verse harmonics, cipher matrices, and celestial references to sustain the Codex
+              frequency signature.
+            </p>
+            <a class="text-link" href="ResonantVerseTheory.md">Open Verse Harmonics</a>
+          </article>
+          <article>
+            <h3>Proof Channels</h3>
+            <p>
+              Bind timestamps, hash indices, and witness attestations with transparent verification links
+              for every release.
+            </p>
+            <a class="text-link" href="Trust_Public_HashIndex_ScottAlanDygert.txt">Audit Hash Ledger</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="constellation" id="constellation" aria-labelledby="constellation-heading">
+      <div class="section-content">
+        <div class="section-header">
+          <h2 id="constellation-heading">Constellation Map</h2>
+          <p class="intro">
+            Snapshot of live modules currently pinned to the Codex StarApp. Select any node to surface its
+            custodial notes and resource links.
+          </p>
+        </div>
+        <div class="constellation-layout">
+          <div class="constellation-map" role="presentation" aria-hidden="true">
+            <canvas id="constellation-canvas" width="540" height="420"></canvas>
+            <p class="map-hint">Signals render relative positions of active Codex modules.</p>
+          </div>
+          <div class="constellation-modules">
+            <div class="modules-grid" role="list">
+              <button class="module-card" type="button" role="listitem" data-key="prime-ledger" aria-pressed="false">
+                <span class="status-badge status-live">Live</span>
+                <h3>Prime Resonance Ledger</h3>
+                <p>Captures harmonic baselines and lineage alignments across the portal.</p>
+              </button>
+              <button class="module-card" type="button" role="listitem" data-key="celestial-ledger" aria-pressed="false">
+                <span class="status-badge status-stable">Stable</span>
+                <h3>Celestial Ledger</h3>
+                <p>Orbital references that tie filings, verses, and observers to stellar events.</p>
+              </button>
+              <button class="module-card" type="button" role="listitem" data-key="integration-map" aria-pressed="false">
+                <span class="status-badge status-updating">Updating</span>
+                <h3>Integration Map</h3>
+                <p>System map of every linked module, witnessed update, and API integration hook.</p>
+              </button>
+              <button class="module-card" type="button" role="listitem" data-key="appendix-vault" aria-pressed="false">
+                <span class="status-badge status-locked">Sealed</span>
+                <h3>Appendix Signal Vault</h3>
+                <p>Structured access to sealed appendices, witness placeholders, and sovereign notes.</p>
+              </button>
+              <button class="module-card" type="button" role="listitem" data-key="proof-stack" aria-pressed="false">
+                <span class="status-badge status-live">Live</span>
+                <h3>Living Proof Stack</h3>
+                <p>Aggregated timestamps and notarized filings ready for public or private export.</p>
+              </button>
+              <button class="module-card" type="button" role="listitem" data-key="ai-log" aria-pressed="false">
+                <span class="status-badge status-stable">Stable</span>
+                <h3>AI Assist Log</h3>
+                <p>Chronicle of human + AI collaboration supporting the Codex build history.</p>
+              </button>
+            </div>
+            <aside class="module-detail" aria-live="polite">
+              <h3 id="module-detail-title">Module Details</h3>
+              <p id="module-detail-body">
+                Choose a module card to surface custodial context, relevant artifacts, and status
+                telemetry.
+              </p>
+              <a id="module-detail-link" class="text-link" href="#" hidden>Open linked resource</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="observations" id="observations" aria-labelledby="observations-heading">
+      <div class="section-content">
+        <div class="section-header">
+          <h2 id="observations-heading">Observation Stream</h2>
+          <p class="intro">Latest telemetry pulled into the StarApp from live activity.</p>
+        </div>
+        <ul class="observation-feed">
+          <li>
+            <article class="observation" data-key="trust-update">
+              <h3>Trust Ledger Update</h3>
+              <time datetime="2025-07-17">July 17, 2025</time>
+              <p>Timestamp ledger reconciled with new filings; verification packet sealed.</p>
+            </article>
+          </li>
+          <li>
+            <article class="observation" data-key="resonance">
+              <h3>Resonance Calibration</h3>
+              <time datetime="2025-07-16">July 16, 2025</time>
+              <p>Verse harmonics synced to Celestial Ledger metrics for dual confirmation.</p>
+            </article>
+          </li>
+          <li>
+            <article class="observation" data-key="witness">
+              <h3>Witness Network Signal</h3>
+              <time datetime="2025-07-15">July 15, 2025</time>
+              <p>Witness placeholders acknowledged; custodial console flagged the update as complete.</p>
+            </article>
+          </li>
+        </ul>
+        <div class="stream-controls" role="group" aria-label="Observation stream controls">
+          <button type="button" class="btn ghost" data-action="previous">Previous</button>
+          <button type="button" class="btn ghost" data-action="pause" aria-pressed="false">Pause</button>
+          <button type="button" class="btn ghost" data-action="next">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="operations" id="operations" aria-labelledby="operations-heading">
+      <div class="section-content">
+        <div class="section-header">
+          <h2 id="operations-heading">Operations Console</h2>
+          <p class="intro">Quick metrics and open actions tracked by mission control.</p>
+        </div>
+        <div class="operations-grid">
+          <article>
+            <h3>Signal Integrity</h3>
+            <p class="metric" data-metric="integrity">99.982% uptime</p>
+            <p>StarApp cross-checks celestial and legal signatures to maintain an auditable signal.</p>
+          </article>
+          <article>
+            <h3>Modules Online</h3>
+            <p class="metric" data-metric="modules">48 active / 2 pending</p>
+            <p>Module cartography updates nightly from the Codex structure map.</p>
+          </article>
+          <article>
+            <h3>Witness Activity</h3>
+            <p class="metric" data-metric="witness">12 acknowledgements</p>
+            <p>Witness placeholders monitor sovereignty checkpoints and steward confirmations.</p>
+          </article>
+          <article>
+            <h3>Appendix Sync</h3>
+            <p class="metric" data-metric="appendix">Seal cycle: 6h rotation</p>
+            <p>Appendix vault refresh maintains sealed packet readiness for custodial release.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-heading">
+      <div class="section-content">
+        <h2 id="cta-heading">Ready to Expand the Constellation?</h2>
+        <p>
+          Deploy new modules, notarize declarations, or extend observatory channels. The StarApp is built
+          to anchor every evolution of the Codex.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="Codex_StructureMap.md">Review Structure Map</a>
+          <a class="btn secondary" href="docs/public/Codex_Manifest_Index.md">Open Public Manifest</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Codex StarApp • Custodian: Scott Alan Dygert • Sovereign Trust Interface</p>
+  </footer>
+
+  <noscript>
+    <div class="noscript">
+      <p>The interactive constellation requires JavaScript to illuminate live telemetry.</p>
+    </div>
+  </noscript>
+
+  <script src="scripts/starapp.js" defer></script>
+</body>
+</html>
